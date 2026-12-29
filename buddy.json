@@ -1,0 +1,44 @@
+{
+  "formatVersion": 1,
+  "appearance": {
+    "eyeColor": "#FF9500",
+    "sizePercent": 100,
+    "centerGapPx": 184,
+    "cornerPercent": 50,
+    "speedPercent": 100,
+    "spontaneousGaze": true
+  },
+  "touch": {
+    "focusSeconds": 1.5,
+    "doubleTapMs": 350
+  },
+  "blink": {
+    "randomBlinks": true,
+    "minBlinkSeconds": 2,
+    "maxBlinkSeconds": 6
+  },
+  "sleep": {
+    "automaticSleep": true,
+    "idleSeconds": 30,
+    "drowsySeconds": 10,
+    "breathSeconds": 4,
+    "animatedZs": true,
+    "riseSeconds": 3.5,
+    "intervalSeconds": 1.1
+  },
+  "motion": {
+    "dizzySeconds": 4,
+    "deviceTurnSeconds": 0.7,
+    "reorientationDelayMs": 400,
+    "eyeTurnSeconds": 0.5
+  },
+  "anger": {
+    "shakeWindowSeconds": 10,
+    "angerSeconds": 5,
+    "tremorPercent": 45
+  },
+  "audio": {
+    "enabled": true,
+    "volumePercent": 30
+  }
+}
