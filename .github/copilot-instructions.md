@@ -1,4 +1,9 @@
 # Buddy
-Rispondi in italiano e segui le istruzioni nella radice in [AGENTS.md](../AGENTS.md). Leggi [Ripresa](../docs/RIPRESA.md) e [Comportamento](../docs/COMPORTAMENTO.md) prima di intervenire.
-Modifica src/buddy.html e rigenera simulator/index.html con node tools/build.mjs. Verifica con node tools/build.mjs --check e node tests/states.mjs. Nessuna dipendenza esterna per eseguire il simulatore.
-Per il firmware procedi un passo per volta. Nessuna scrittura sulla scheda prima del backup verificato. Non assumere che la toolchain sia già installata.
+
+Always communicate with Matteo in Italian, including questions, progress updates, and final reports. Write and maintain all repository Markdown in English, including AI instructions and prompts.
+
+Follow the instructions in [AGENTS.md](../AGENTS.md). Read the [session guide](../docs/RIPRESA.md) and [interaction guide](../docs/COMPORTAMENTO.md) before making changes.
+
+Edit `src/buddy.html` and regenerate `simulator/index.html` with `node tools/build.mjs`. Verify with `node tools/build.mjs --check` and `node tests/states.mjs`. Keep the simulator free of external runtime dependencies.
+
+Work through firmware tasks one step at a time. Verify the backup before writing to the board. Check whether the toolchain is installed before relying on it.

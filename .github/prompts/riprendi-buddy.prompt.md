@@ -1,4 +1,6 @@
 ---
-description: Riprendi lo sviluppo di Buddy dallo stato verificato del repository
+description: Resume Buddy development from the verified repository state
 ---
-Leggi AGENTS.md, README.md, docs/RIPRESA.md e docs/COMPORTAMENTO.md. Controlla lo stato Git e, se Node è disponibile, esegui le verifiche senza rigenerare file. Riassumi in italiano cosa funziona, cosa manca e il prossimo passo. Se non ho indicato una modifica specifica chiedimi se proseguire sul simulatore o sull’hardware. Non installare né modificare nulla in questa fase.
+Always communicate with Matteo in Italian. Keep all repository Markdown in English.
+
+Read AGENTS.md, README.md, docs/RIPRESA.md, and docs/COMPORTAMENTO.md. Check Git status. If Node.js is available, run the checks without regenerating files. Summarize what works, what remains, and the next step. If Matteo has not requested a specific change, ask whether to continue with the simulator or the hardware. Do not install tools or modify files during this review.

@@ -1,19 +1,19 @@
-# Riprendere il lavoro in VS Code
+# Resuming development in VS Code
 
-Apri la radice del repository, non il solo HTML. Usa Codex oppure GitHub Copilot secondo gli strumenti già disponibili. La cronologia della chat non fa parte del repository. Per avviare una nuova sessione puoi incollare questo messaggio.
+Open the repository root so your assistant can access the project instructions alongside the HTML. Use Codex or GitHub Copilot, depending on which tools are available. The repository does not include previous chat history. Paste the following prompt into a new session.
 
-> Riprendiamo Buddy. Leggi AGENTS.md, README.md, docs/RIPRESA.md e docs/COMPORTAMENTO.md. Controlla lo stato Git e verifica il simulatore senza modificare i file. Riassumi le decisioni confermate e proponimi un solo prossimo passo. Procediamo in italiano.
+> Resume work on Buddy. Read AGENTS.md, README.md, docs/RIPRESA.md, and docs/COMPORTAMENTO.md. Check Git status and verify the simulator without modifying files. Summarize confirmed decisions and suggest one next step. Always communicate with Matteo in Italian. Keep all repository Markdown in English.
 
-Per Copilot sono inclusi i prompt riprendi-buddy e modifica-buddy in .github/prompts. Se non compaiono nel client, usa il testo direttamente in chat. Per Codex le regole del progetto sono in AGENTS.md. Non servono token nel repository.
+The Copilot prompts `riprendi-buddy` and `modifica-buddy` are in `.github/prompts`. If your client does not list them, paste their contents into the chat. Codex project instructions are in `AGENTS.md`. No access tokens need to be stored in this repository.
 
-## Punto di partenza
+## Current status
 
-- Versione 1.10. Prototipo browser completo di russare e sbadiglio approvati. Nessun firmware personalizzato generato o caricato.
-- L’HTML distribuito è stato confrontato byte per byte con la versione 1.10 e i due WAV con le rispettive copie incorporate.
-- I test Node simulano stati ed eventi. Ripetere i controlli manuali di docs/COMPORTAMENTO.md prima di giudicare animazioni e audio su browser o dispositivo.
-- La decisione aperta è se affinare ancora il simulatore oppure iniziare lo step 2 sul PC personale. Nessun nuovo gesto o suono è stato concordato.
-- Per lo step 2 chiedere la release effettiva di Ubuntu e se VS Code è già presente sul PC personale. Evitare controlli ridondanti. La configurazione nota del PC aziendale non descrive quello personale.
+- Version 1.10 is a browser prototype with the approved snoring and yawning sounds. No custom firmware has been built or flashed.
+- The standalone HTML was compared byte for byte with the original 1.10 file. Both WAV files matched their embedded copies.
+- The Node.js tests simulate states and events. Repeat the manual checks in `docs/COMPORTAMENTO.md` before assessing animation and audio quality in a browser or on hardware.
+- The next decision is whether to refine the simulator or begin step 2 on the personal computer. No additional gestures or sounds have been agreed on.
+- For step 2, ask which Ubuntu release is running and whether VS Code is already installed on the personal computer. Avoid redundant checks. The company computer’s configuration does not establish what is installed on the personal computer.
 
-## Come chiudere una sessione
+## Ending a session
 
-Annota qui versione, cambiamenti approvati, esito delle prove e prossimo passo. Mantieni in docs/COMPORTAMENTO.md lo stato corrente e usa Git per la cronologia. Non copiare chat personali, percorsi locali o dati aziendali.
+Record the current version, approved changes, test results, and next step here. Keep `docs/COMPORTAMENTO.md` aligned with current behavior and use Git for history. Keep personal conversations, local paths, and company data out of these notes.

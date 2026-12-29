@@ -1,23 +1,33 @@
-# Istruzioni per lavorare su Buddy
+# Working on Buddy
 
-Comunica in italiano. Procedi un passo alla volta, soprattutto con la configurazione dell’ambiente e le prove hardware. Per i comandi Linux usa Vim quando serve un editor. Non presupporre che la precedente conversazione sia accessibile.
+**Always communicate with Matteo in Italian**, including questions, progress updates, explanations, and final reports. **Write and maintain all repository Markdown in English**, including AI instructions and prompts. Preserve existing file paths.
 
-## Ripresa
+Work one step at a time, especially during environment setup and hardware testing. Use Vim when a Linux command requires an editor. Do not assume access to previous conversations.
 
-1. Leggi README.md, docs/RIPRESA.md e docs/COMPORTAMENTO.md. Per la scheda consulta docs/HARDWARE.md.
-2. Verifica git status e le modifiche locali prima di intervenire. Se il progetto è stato appena estratto potrebbe non avere ancora una cartella .git.
-3. Distingui sempre simulatore e firmware. Se la richiesta riguarda un comportamento nuovo, concorda con Matteo le scelte ancora aperte. Se è già definito, implementalo e verificalo.
+## Starting a session
 
-## Modifiche al simulatore
+1. Read README.md, docs/RIPRESA.md, and docs/COMPORTAMENTO.md. For board work, also read docs/HARDWARE.md.
+2. Check `git status` and review local changes before editing. A freshly extracted archive may have no .git directory.
+3. Distinguish the simulator from the firmware. Discuss unresolved behavior choices with Matteo. Implement and verify changes that are already defined.
 
-- Lavora in src/buddy.html. Non modificare direttamente simulator/index.html. Evita di leggere nel contesto AI lunghe stringhe Base64 del file generato.
-- Mantieni il singolo HTML portabile, il canvas 480 × 480 e l’esecuzione offline. Non aggiungere dipendenze o richieste di rete senza discuterne la necessità.
-- Conserva i segnaposto @@soundData@@ e @@yawnData@@. Il generatore li sostituisce usando i WAV di assets/audio. Non cambiare i campioni senza richiesta.
-- Conserva i comportamenti approvati, incluse le eccezioni ai tap durante sonno e rabbia. Verifica gli effetti su pausa, timer ed eventi concorrenti.
-- Aggiorna i test, la versione visibile e la documentazione quando cambia il comportamento. Mantieni docs/RIPRESA.md breve e aggiornato con decisioni e verifiche effettive.
-- Esegui node tools/build.mjs, node tools/build.mjs --check e node tests/states.mjs. Includi il file rigenerato nelle modifiche. I test automatici non verificano percezione visiva, suono reale o scheda.
-- Riporta file modificati, controlli superati, limiti e come provare la modifica. Non pubblicare né eseguire push senza richiesta.
+## Simulator changes
+
+- Edit `src/buddy.html`. Generate `simulator/index.html` through the build script. Avoid loading the generated file’s long Base64 strings into AI context.
+- Keep the 480 × 480 canvas and the single-file offline simulator. Discuss the need for any new dependency or network request before adding it.
+- Preserve the `@@soundData@@` and `@@yawnData@@` placeholders. The build script replaces them with WAV data from assets/audio. Change the samples only on request.
+- Preserve approved behaviors, including the special handling of taps during sleep and anger. Check interactions with pause, timers, and concurrent events.
+- When behavior changes, update tests, the visible version, and documentation. Keep docs/RIPRESA.md concise and record decisions and checks actually performed.
+- Run `node tools/build.mjs`, `node tools/build.mjs --check`, and `node tests/states.mjs`. Include the regenerated file in the changes. Automated tests cannot assess visual quality, audible playback, or hardware behavior.
+- Report changed files, checks passed, limitations, and how to try the change. Publish or push only on request.
 
 ## Hardware
 
-Non installare strumenti sul PC aziendale. Per il porting usare il PC personale con Ubuntu nativo. Evitare scritture sulla flash prima del backup integrale verificato. Non inserire nel repository dump, credenziali, chiavi o configurazioni personali. Segnalare le incognite hardware anziché inventare pin o versioni.
+Do not install tools on the company computer. Use the personal computer running native Ubuntu for the port. Verify a complete flash backup before writing to the board. Keep dumps, credentials, keys, and personal configuration out of the repository. Flag unknown hardware details and verify pins and versions before using them.
+
+## Licensing and dependencies
+
+- The original code uses Apache-2.0. Keep the full standard text in LICENSE, attributions in NOTICE, and details in THIRD_PARTY_NOTICES.md.
+- Check the selected version’s license and the licenses of distributed transitive dependencies before integration. Evaluate source and binary distribution separately. Flag copyleft, proprietary, noncommercial, or unclear terms for review.
+- Record each included component’s name, version or commit, upstream URL, and license. Preserve required notices, modification statements, and applicable license texts.
+- Before distributing firmware, inspect manifests, dependencies.lock, and linked components. Distinguish local development tools from components shipped in the firmware.
+- Review audio, image, and font terms individually. The two SoundDino samples, including their embedded HTML copies, are excluded from Apache-2.0. Do not assume permission to redistribute standalone assets.

@@ -1,4 +1,6 @@
 ---
-description: Modifica il simulatore e controlla le regressioni
+description: Modify the Buddy simulator and check for regressions
 ---
-Segui AGENTS.md. Applica la modifica richiesta al simulatore in src/buddy.html. Conserva le interazioni non coinvolte. Aggiungi un test mirato quando possibile, rigenera l’HTML e verifica la coerenza dei WAV. Aggiorna la documentazione. Riporta cosa provare nel browser e quali verifiche restano da fare. Se la richiesta è assente, chiedimi quale comportamento voglio cambiare.
+Always communicate with Matteo in Italian. Keep all repository Markdown in English.
+
+Follow AGENTS.md. Apply the requested change to the simulator in `src/buddy.html`. Preserve unrelated interactions. Add a focused test where possible, rebuild the HTML, and check that the embedded audio matches the WAV files. Update the documentation. Report what to try in the browser and which checks remain. If the intended change is unclear, ask Matteo which behavior to change.

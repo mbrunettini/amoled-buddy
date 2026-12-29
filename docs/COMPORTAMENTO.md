@@ -1,33 +1,33 @@
-# Comportamento di Buddy 1.10
+# Buddy 1.10 behavior
 
-Il simulatore rappresenta due occhi su sfondo nero, senza bocca. Il colore di base è arancione #FF9500. I cuori usano sempre #FF3030. Arrotondamento regolabile dal 25 al 75%, predefinito 50%. I parametri iniziali sono definiti in params dentro src/buddy.html.
+Buddy has two eyes on a black background and no mouth. The default eye color is orange (`#FF9500`). Hearts always use `#FF3030`. Corner rounding ranges from 25% to 75% and defaults to 50%. The `params` array in `src/buddy.html` defines the initial settings.
 
-## Eventi e priorità
+## Events and priorities
 
-| Evento | Comportamento atteso |
+| Event | Expected behavior |
 | --- | --- |
-| Mouse senza pulsanti | Nessun inseguimento o azzeramento dell’inattività. Restano i movimenti autonomi. |
-| Tocco singolo | Sguardo verso il punto per 1,5 s configurabili |
-| Doppio tocco entro 350 ms | Cuori rossi pulsanti per 1,5 s, poi ripristino del colore |
-| Spostamento oltre 6 pixel CSS durante la pressione | Inseguimento fino al rilascio. Fermarsi dopo aver trascinato non attiva il sonno. |
-| Pressione ferma per 1 s | Sonno manuale |
-| Primo scuotimento | Vibrazione e spirali per circa 4 s |
-| Secondo scuotimento entro 10 s | Rabbia per 5 s con tremolio e colore invariato |
-| Altri scuotimenti durante la rabbia | Aggiungono ogni volta la durata configurata alla scadenza |
-| Tocco durante la rabbia | Ritorno neutro e azzeramento della sequenza |
-| Rotazione | Sguardo laterale 250 ms, rotazione solidale di 90° in 700 ms, attesa 400 ms, compensazione in 500 ms e centratura in 300 ms |
-| Inattività | Sonnolenza dopo 30 s, sonno dopo altri 10 s |
-| Sonno | Occhi chiusi, respirazione, Z animate sopra l’occhio destro e russare ciclico. Rotazione e scuotimento disabilitati. |
-| Tocco durante il sonno | Interrompe il russare. Sbadiglio e apertura lenta di 1,6 s, due battiti, ritorno neutro entro 2,5 s. |
+| Hover without pressing a button | Buddy continues its spontaneous movements. Hovering neither directs its gaze nor resets the inactivity timer. |
+| Single tap | Buddy looks at the point of contact for 1.5 seconds by default. This duration is adjustable. |
+| Double tap within 350 ms | Pulsing red hearts appear for 1.5 seconds, then the selected eye color returns. |
+| Drag more than 6 CSS pixels while pressing | The eyes follow the pointer until release. Holding still after dragging does not trigger sleep. |
+| Hold still for 1 second from initial contact | Buddy falls asleep. |
+| First shake | Buddy vibrates and shows spiral eyes for about 4 seconds. |
+| Second shake within 10 seconds | Buddy gets angry for 5 seconds. The eyes tremble and retain their color. |
+| Further shakes while angry | Each shake adds the configured anger duration to the remaining time. |
+| Tap while angry | Buddy returns to neutral and clears the shake sequence. |
+| Rotation | Buddy looks sideways for 250 ms, rotates 90° with the device over 700 ms, waits 400 ms, rotates its eyes back over 500 ms, then centers its gaze over 300 ms. |
+| Inactivity | Buddy gets drowsy after 30 seconds and falls asleep 10 seconds later. |
+| Sleep | Closed eyes move with each breath. Animated Zs rise above the right eye. Snoring loops. Rotation and shake controls are disabled. |
+| Tap while asleep | Snoring stops. Buddy yawns as its eyes open over 1.6 seconds, blinks twice, and returns to neutral within 2.5 seconds. |
 
-La curiosità e la sorpresa sono disponibili dal pannello. Curioso alterna per un secondo ciascuna la posa normale e quella specchiata. Sorpreso antepone un secondo a occhi spalancati. Il risveglio ha una sequenza separata. Il battito spontaneo varia tra 2 e 6 secondi. L’occhiolino è un comando manuale.
+The control panel offers two additional expressions. **Curious** shows the standard pose for one second and its mirror image for another second. **Surprised** starts with one second of wide-open eyes, then plays the full Curious sequence. Waking up has its own animation. Spontaneous blinks occur at random intervals of 2 to 6 seconds. Winking is a manual command.
 
-## Prove manuali prima di una versione
+## Manual checks before a release
 
-- Apri il file generato offline. Prova il trascinamento su mouse e touch, anche dopo una rotazione. Lascia fermo il dito dopo il trascinamento per oltre un secondo.
-- Imposta un colore diverso, attiva i cuori e controlla che torni il colore scelto. Ripeti la prova con rabbia e verifica il tremolio.
-- Esegui una rotazione per verso. Guarda il riferimento sulla cornice per controllare il ritardo degli occhi.
-- Premi Addormenta Buddy. Ascolta tre cicli, cambia volume, prova silenziamento e pausa, poi risveglialo. Verifica assenza di sovrapposizioni e due battiti anche con il battito casuale disattivato.
-- Riduci le soglie di inattività e ripeti il ciclo automatico. Ripristina i parametri.
+- Open the generated file offline. Test dragging with both mouse and touch, including after a rotation. After dragging, hold still for more than a second.
+- Change the eye color, activate the hearts, and check that the selected color returns. Trigger anger and check the tremor and color.
+- Rotate once in each direction. Watch the bezel marker to check the delay before the eyes reorient.
+- Use the moon button to put Buddy to sleep. Listen for three cycles, change the volume, test mute and pause, then wake Buddy. Check for overlapping sounds and confirm the two wake-up blinks even with random blinking disabled.
+- Shorten the inactivity thresholds and repeat the automatic sleep cycle. Restore the defaults.
 
-Il browser può richiedere un gesto per avviare l’audio. La durata del respiro modifica playbackRate del russare, quindi può variarne anche l’intonazione. Lo sbadiglio resta indipendente.
+Browsers may require a user gesture before audio playback. Changing the breathing period changes the snoring clip’s `playbackRate`, which can also change its pitch. The yawn plays independently.
