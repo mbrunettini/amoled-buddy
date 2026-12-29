@@ -40,7 +40,3 @@ In VS Code puoi anche usare **Ctrl+Maiusc+B** per generare il simulatore e **Ese
 ## Hardware previsto
 
 [Waveshare ESP32-C6-Touch-AMOLED-2.16](https://www.waveshare.com/esp32-c6-touch-amoled-2.16.htm), AMOLED touch 480 × 480, IMU e audio. Il simulatore usa Canvas e Web Audio. Il porting previsto in C/C++ con ESP-IDF e LVGL richiederà verifica delle risorse e prove sul dispositivo.
-
-## Licenza e audio
-
-Non è stata scelta una licenza di distribuzione. Prima di rendere pubblico il progetto verifica le condizioni dei due campioni, inclusi anche nell’HTML generato. Vedi [provenienza audio](assets/audio/README.md).
