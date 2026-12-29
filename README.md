@@ -41,21 +41,6 @@ In VS Code puoi anche usare **Ctrl+Maiusc+B** per generare il simulatore e **Ese
 
 [Waveshare ESP32-C6-Touch-AMOLED-2.16](https://www.waveshare.com/esp32-c6-touch-amoled-2.16.htm), AMOLED touch 480 × 480, IMU e audio. Il simulatore usa Canvas e Web Audio. Il porting previsto in C/C++ con ESP-IDF e LVGL richiederà verifica delle risorse e prove sul dispositivo.
 
-## Creare il repository
-
-Estrai lo ZIP e apri la cartella **buddy**. Su GitHub crea un repository vuoto, ad esempio **esp32-buddy**, senza inizializzare README, licenza o .gitignore. Consigliamo visibilità privata finché non hai verificato i diritti sui campioni. Se intendi usare Git da terminale, esegui nella cartella estratta, sostituendo TUO-ACCOUNT con il tuo nome utente.
-
-```sh
-git init -b main
-git add .
-git status --short
-git commit -m "Import Buddy 1.10 simulator, audio, tests and development notes"
-git remote add origin https://github.com/TUO-ACCOUNT/esp32-buddy.git
-git push -u origin main
-```
-
-Controlla i file elencati prima del commit. In alternativa usa i controlli Git di VS Code. Per un caricamento manuale includi anche le cartelle nascoste .github e .vscode.
-
 ## Licenza e audio
 
 Non è stata scelta una licenza di distribuzione. Prima di rendere pubblico il progetto verifica le condizioni dei due campioni, inclusi anche nell’HTML generato. Vedi [provenienza audio](assets/audio/README.md).
