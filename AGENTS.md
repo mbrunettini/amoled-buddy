@@ -22,7 +22,9 @@ Work one step at a time, especially during environment setup and hardware testin
 
 ## Hardware
 
-Do not install tools on the company computer. Use the personal computer running native Ubuntu for the port. Verify a complete flash backup before writing to the board. Keep dumps, credentials, keys, and personal configuration out of the repository. Flag unknown hardware details and verify pins and versions before using them.
+Install only the dependencies required to build and package ESP32-C6 firmware. Stop local tasks at the merged binary. Use Web Serial in the browser for uploads as described in docs/HARDWARE.md. Do not install separate flashing tools or run local upload commands.
+
+Do not install tools on the company computer. Use Ubuntu on WSL2 on the personal computer for builds and the Windows browser for USB access. Verify a complete flash backup before writing to the board. Keep dumps, credentials, keys, and personal configuration out of the repository. Flag unknown hardware details and verify pins and versions before using them.
 
 ## Licensing and dependencies
 

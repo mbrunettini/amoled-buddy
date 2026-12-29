@@ -1,14 +1,21 @@
 <!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Buddy · Simulatore</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1070px;padding:24px;background:#0d1219;color:#edf3f8;font:14px system-ui;color-scheme:dark;--a:#ff9500}header,.row,label,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header{margin-bottom:20px}h1{font-size:24px;letter-spacing:-1px;margin:0}h1:before{content:"";display:inline-block;width:7px;height:20px;background:var(--a);border-radius:8px;box-shadow:13px 0 var(--a);margin:0 27px 0 4px}small,p{color:#a1afc0;font-size:12px;line-height:1.55}small{letter-spacing:1px}main{display:grid;grid-template-columns:1.32fr 1fr;gap:18px;align-items:start}article{position:sticky;top:12px}section,aside{background:#151c25;border:1px solid #2b3543;border-radius:20px;overflow:hidden}aside,.row{padding:18px}#stage{background:radial-gradient(#253744,#101720);display:grid;place-items:center;padding:11%}#device{position:relative;width:100%;aspect-ratio:1;border-radius:24%;background:linear-gradient(140deg,#646e77,#232b33 38%,#101419 70%,#505965);padding:10px;box-shadow:0 14px 35px #0009,0 0 0 2px #070d11}#device:before{content:"";position:absolute;top:3px;left:46%;width:8%;height:3px;background:#ddd;border-radius:4px}canvas{display:block;width:100%;border-radius:23%;background:black;touch-action:none;cursor:pointer;user-select:none;box-shadow:0 0 0 3px #050608}nav{padding:15px}button{flex:1;background:#1c2632;border:1px solid #344250;border-radius:11px;padding:11px 6px;font:12px system-ui;color:#e3edf8;cursor:pointer}button:hover{background:#293847}button:disabled{opacity:.45;cursor:default}button.on{border-color:var(--a);color:var(--a)}button b{display:block;font-size:24px;color:var(--a);margin-bottom:5px}#moods{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}#moods button:nth-child(2) b{color:#ff4848}.box{padding:15px;background:#101923;border-radius:14px;border:1px solid #293847;margin:15px 0}.sleep{background:#151c30;border-color:#374567;--a:#b4baff}h2,summary{font-size:14px;margin:0 0 12px;font-weight:600}summary{cursor:pointer;margin:0}label{font-size:12px;margin:12px 0 6px}input{accent-color:var(--a);cursor:pointer}input[type=range]{width:100%;height:5px}input[type=checkbox]{width:17px;height:17px}output,#status{color:var(--a);font:12px monospace}#sound{margin:0 0 16px;background:#20212a;border-color:#474046;--a:#ffc071}#sound p{margin-bottom:0}#colors{display:flex;gap:10px;flex-wrap:wrap}#colors button{flex:none;padding:0;width:24px;height:24px;border-radius:50%}#colors input{width:32px;height:25px;border:0}#live{color:#90dfb1;font-size:12px}.sleep button{width:100%;background:#293557}footer{margin-top:20px;color:#8596aa;font-size:12px}@media(max-width:740px){body{padding:12px}main{grid-template-columns:1fr}article{position:static}#stage{padding:9%}nav{gap:6px;padding:10px}}
+#config{margin-top:0}#config p{margin-bottom:0;overflow-wrap:anywhere}
 </style>
-<header><div><h1>Buddy</h1><span style="color:#9baabc">Simulatore delle espressioni</span></div><small>PROTOTIPO 1.10</small></header>
+<header><div><h1>Buddy</h1><span style="color:#9baabc">Simulatore delle espressioni</span></div><small>PROTOTIPO 1.11</small></header>
 <main><article><section><div class="row"><strong>AMOLED · 480 × 480</strong><span id="live">● In esecuzione</span></div>
 <div id="stage"><div id="device"><canvas width="480" height="480" id="face" aria-label="Display touch di Buddy"></canvas></div></div>
 <nav><button id="left"><b>↶</b>Rotazione a sinistra</button><button id="shake"><b>↭</b>Scuotimento</button><button id="right"><b>↷</b>Rotazione a destra</button></nav></section>
 <nav><button id="reset">Ripristina</button><button id="wink">Fai l’occhiolino</button><button id="pause">Ⅱ Pausa</button></nav>
 <p>Un tocco dirige lo sguardo verso il punto toccato. Due tocchi rapidi fanno comparire i cuori rossi. Trascina il dito o tieni premuto il tasto sinistro del mouse mentre lo muovi per guidare lo sguardo. Per farlo dormire, tieni premuto senza muoverti per un secondo. Un tocco lo sveglia o lo calma se è arrabbiato.</p></article>
 <aside>
+<div class="box" id="config">
+<h2>Configurazione · buddy.json</h2>
+<div style="display:flex;gap:10px"><button id="loadConfig">Leggi configurazione</button><button id="saveConfig">Salva configurazione</button></div>
+<input hidden id="configFile" type="file" accept=".json,application/json">
+<p id="configMessage" role="status">Per il firmware salva buddy.json nella cartella principale del progetto.</p>
+</div>
 <div class="box" id="sound"><h2>♫　Sonno e risveglio</h2><label>Russare e sbadiglio<input type="checkbox" id="audio" checked></label><div id="vol"></div><p id="info" role="status"></p></div>
 <div class="box sleep"><div style="display:flex;justify-content:space-between"><h2>☾　Ciclo del sonno</h2><span id="status">SVEGLIO</span></div><label>Sonno automatico<input type="checkbox" id="autoSleep" checked></label><div id="sleepParams"></div><label>Z animate<input type="checkbox" id="showZ" checked></label><div id="zs"></div><p id="times"></p><button id="sleep">☾　Addormenta Buddy</button></div>
 <h2>Espressioni</h2><div id="moods"></div>
@@ -21,10 +28,38 @@
 </aside></main><footer>Waveshare ESP32-C6-Touch-AMOLED-2.16 · Simulazione locale</footer>
 <script>
 const $=id=>document.getElementById(id),v=id=>+$(id).value,on=id=>$(id).checked,C=$('face'),c=C.getContext('2d'),pi=Math.PI,cl=x=>Math.min(1,Math.max(0,x)),ease=x=>cl(x)**2*(3-2*cl(x));
-const params=[
-['vol','volume','Volume',0,100,1,30,'%'],['sleepParams','idle','Inattività prima della sonnolenza',5,300,5,30],['sleepParams','doze','Durata sonnolenza',3,60,1,10],['sleepParams','cycle','Ciclo respiratorio',2,8,.5,4],['zs','rise','Durata salita delle Z',1.5,6,.5,3.5],['zs','interval','Intervallo tra le Z',.5,2.5,.1,1.1],
-['styleParams','size','Dimensione occhi',65,125,1,100,'%'],['styleParams','gap','Distanza tra i centri',135,235,1,184,' px'],['styleParams','radius','Arrotondamento',25,75,1,50,'%'],['styleParams','speed','Velocità movimenti',35,180,1,100,'%'],
-['touch','focus','Durata dello sguardo',.5,5,.5,1.5],['touch','tap','Intervallo massimo tra tap',150,600,25,350,' ms'],['motion','diz','Durata stordimento',1,10,.5,4],['motion','turn','Durata rotazione dispositivo',.3,2,.1,.7],['motion','delay','Ritardo di riorientamento',0,1500,50,400,' ms'],['motion','recover','Durata rotazione occhi',.2,1.5,.1,.5],['anger','windowTime','Intervallo tra scuotimenti',2,20,1,10],['anger','rage','Durata rabbia',1,15,1,5],['anger','tremor','Intensità tremolio',0,100,5,45,'%'],['blinks','min','Intervallo minimo',.5,10,.5,2],['blinks','max','Intervallo massimo',1,15,.5,6]];
+const settings=JSON.parse('{"appearance":{"eyeColor":["pick","#FF9500"],"sizePercent":["size",100,65,125,1],"centerGapPx":["gap",184,135,235,1],"cornerPercent":["radius",50,25,75,1],"speedPercent":["speed",100,35,180,1],"spontaneousGaze":["auto",true]},"touch":{"focusSeconds":["focus",1.5,0.5,5,0.5],"doubleTapMs":["tap",350,150,600,25]},"blink":{"randomBlinks":["blink",true],"minBlinkSeconds":["min",2,0.5,10,0.5],"maxBlinkSeconds":["max",6,1,15,0.5]},"sleep":{"automaticSleep":["autoSleep",true],"idleSeconds":["idle",30,5,300,5],"drowsySeconds":["doze",10,3,60,1],"breathSeconds":["cycle",4,2,8,0.5],"animatedZs":["showZ",true],"riseSeconds":["rise",3.5,1.5,6,0.5],"intervalSeconds":["interval",1.1,0.5,2.5,0.1]},"motion":{"dizzySeconds":["diz",4,1,10,0.5],"deviceTurnSeconds":["turn",0.7,0.3,2,0.1],"reorientationDelayMs":["delay",400,0,1500,50],"eyeTurnSeconds":["recover",0.5,0.2,1.5,0.1]},"anger":{"shakeWindowSeconds":["windowTime",10,2,20,1],"angerSeconds":["rage",5,1,15,1],"tremorPercent":["tremor",45,0,100,5]},"audio":{"enabled":["audio",true],"volumePercent":["volume",30,0,100,1]}}');
+const labels={
+  volume: ['vol','Volume'],
+  idle: ['sleepParams','Inattività prima della sonnolenza'],
+  doze: ['sleepParams','Durata sonnolenza'],
+  cycle: ['sleepParams','Ciclo respiratorio'],
+  rise: ['zs','Durata salita delle Z'],
+  interval: ['zs','Intervallo tra le Z'],
+  size: ['styleParams','Dimensione occhi'],
+  gap: ['styleParams','Distanza tra i centri'],
+  radius: ['styleParams','Arrotondamento'],
+  speed: ['styleParams','Velocità movimenti'],
+  focus: ['touch','Durata dello sguardo'],
+  tap: ['touch','Intervallo massimo tra tap'],
+  diz: ['motion','Durata stordimento'],
+  turn: ['motion','Durata rotazione dispositivo'],
+  delay: ['motion','Ritardo di riorientamento'],
+  recover: ['motion','Durata rotazione occhi'],
+  windowTime: ['anger','Intervallo tra scuotimenti'],
+  rage: ['anger','Durata rabbia'],
+  tremor: ['anger','Intensità tremolio'],
+  min: ['blinks','Intervallo minimo'],
+  max: ['blinks','Intervallo massimo'],
+};
+const params=Object.values(settings).flatMap(fields=>Object.values(fields))
+  .filter(([,initial])=>typeof initial==='number')
+  .map(([id,initial,min,max,step])=>{
+    const [group,label]=labels[id];
+    const unit=['volume','size','radius','speed','tremor'].includes(id)?'%':
+      id==='gap'?' px':['tap','delay'].includes(id)?' ms':' s';
+    return [group,id,label,min,max,step,initial,unit];
+  });
 for(let [group,id,label,min,max,step,value] of params)$(group).insertAdjacentHTML('beforeend','<label for="'+id+'">'+label+'<output id="'+id+'O"></output></label><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'">');
 function sync(){for(let [,id,,,,,d,u=' s'] of params)$(id+'O').textContent=String(v(id)).replace('.',',')+u;
 $('times').textContent=on('autoSleep')?'Si addormenta dopo '+(v('idle')+v('doze'))+' secondi di inattività.':'Sonno automatico disattivato.';
@@ -53,6 +88,106 @@ let fullSurprise=false,t=0,last=performance.now(),idle=0,base=0,temp=0,end=0,ang
 function color(s){col=s;document.body.style.setProperty('--a',s);$('hex').textContent=s.toUpperCase();$('pick').value=s}
 for(let s of ['#ff9500','#40e8ff','#4d91ff','#a88aff','#ff87bd','#ffcd48','#73f5ab','#ffffff']){let b=document.createElement('button');b.style.background=s;b.title=s;b.onclick=()=>color(s);$('colors').append(b)}
 $('colors').insertAdjacentHTML('beforeend','<input type=color id=pick aria-label="Colore personalizzato">');$('pick').oninput=e=>color(e.target.value);color('#ff9500');
+function configObject(read) {
+  const result={formatVersion:1};
+  for(const [section,fields] of Object.entries(settings)){
+    result[section]={};
+    for(const [key,[id,initial]] of Object.entries(fields))
+      result[section][key]=read(id,initial);
+  }
+  return result;
+}
+function currentConfig(){
+  return configObject((id,initial)=>typeof initial==='boolean'?on(id):id==='pick'?col.toUpperCase():v(id));
+}
+function checkKeys(object,keys,path){
+  if(!object||typeof object!=='object'||Array.isArray(object))throw Error('Sezione non valida · '+path);
+  for(const key of keys)if(!Object.hasOwn(object,key))throw Error('Campo mancante · '+path+'.'+key);
+  for(const key of Object.keys(object))if(!keys.includes(key))throw Error('Campo sconosciuto · '+path+'.'+key);
+}
+function validateConfig(data){
+  checkKeys(data,['formatVersion',...Object.keys(settings)],'buddy');
+  if(data.formatVersion!==1)throw Error('Versione del file non supportata.');
+  for(const [group,fields] of Object.entries(settings)){
+    checkKeys(data[group],Object.keys(fields),group);
+    for(const [key,[id,initial,min,max,step]] of Object.entries(fields)){
+      const value=data[group][key];
+      const invalid=()=>Error('Valore non valido · '+group+'.'+key);
+      if(typeof value!==typeof initial)throw invalid();
+      if(id==='pick'&&!/^#[0-9a-f]{6}$/i.test(value))throw invalid();
+      if(typeof value==='number'){
+        const units=(value-min)/step;
+        if(!Number.isFinite(value)||value<min||value>max||Math.abs(units-Math.round(units))>1e-8)
+          throw Error(group+'.'+key+' · da '+min+' a '+max+', passo '+step);
+      }
+    }
+  }
+  if(data.blink.minBlinkSeconds>=data.blink.maxBlinkSeconds)
+    throw Error('L’intervallo minimo dei battiti deve essere inferiore al massimo.');
+}
+function applyConfig(data){
+  validateConfig(data);
+  const old=currentConfig();
+  advance();
+  for(const [group,fields] of Object.entries(settings)){
+    for(const [key,[id,initial]] of Object.entries(fields)){
+      const value=data[group][key];
+      if(id==='pick')color(value.toLowerCase());
+      else if(typeof initial==='boolean')$(id).checked=value;
+      else $(id).value=value;
+    }
+  }
+  period=v('cycle');
+  if(gain)gain.gain.setTargetAtTime(v('volume')/100,ac.currentTime,.01);
+  if(old.sleep.automaticSleep!==on('autoSleep')||old.sleep.idleSeconds!==v('idle')||
+     old.sleep.drowsySeconds!==v('doze'))idle=t;
+  if(old.blink.minBlinkSeconds!==v('min')||old.blink.maxBlinkSeconds!==v('max')||
+     old.blink.randomBlinks!==on('blink'))schedule();
+  sync();
+  if(old.audio.enabled!==on('audio')||old.sleep.breathSeconds!==period)play();
+  else status();
+}
+const configMessage=$('configMessage');
+function configBusy(value){$('loadConfig').disabled=$('saveConfig').disabled=value}
+$('loadConfig').onclick=()=>$('configFile').click();
+$('configFile').onchange=async e=>{
+  const file=e.target.files[0];
+  if(!file)return;
+  configBusy(true);
+  try{
+    const data=JSON.parse(await file.text());
+    applyConfig(data);
+    configMessage.textContent='Configurazione caricata · '+file.name;
+  }catch(error){
+    configMessage.textContent=error instanceof SyntaxError?'JSON non valido. Impostazioni invariate.':error.message;
+  }finally{e.target.value='';configBusy(false)}
+};
+$('saveConfig').onclick=async()=>{
+  configBusy(true);
+  try{
+    const data=currentConfig();
+    validateConfig(data);
+    const json=JSON.stringify(data,null,2)+'\n';
+    if(typeof showSaveFilePicker==='function'){
+      const handle=await showSaveFilePicker({suggestedName:'buddy.json',types:[
+        {description:'Configurazione Buddy',accept:{'application/json':['.json']}}
+      ]});
+      const stream=await handle.createWritable();
+      try{await stream.write(json);await stream.close()}
+      catch(error){await stream.abort().catch(()=>{});throw error}
+      configMessage.textContent='Configurazione salvata · '+handle.name;
+    }else{
+      const link=document.createElement('a');
+      link.href=URL.createObjectURL(new Blob([json],{type:'application/json'}));
+      link.download='buddy.json';
+      link.click();
+      setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+      configMessage.textContent='Download avviato. Per il firmware sostituisci buddy.json nella cartella del progetto.';
+    }
+  }catch(error){
+    configMessage.textContent=error.name==='AbortError'?'Salvataggio annullato.':'Salvataggio non riuscito · '+error.message;
+  }finally{configBusy(false)}
+};
 const wideTime=1,curiousCycle=1;
 const moods=['Neutro','Felice','Curioso','Arrabbiato','Sorpreso','Assonnato'];
 moods.forEach((s,i)=>{let b=document.createElement('button');b.innerHTML='<b>'+['▮ ▮','♥ ♥','▪ ▮','◣ ◢','● ●','⌣ ⌣'][i]+'</b>'+s;b.onclick=()=>{clear();if(i===2||i===4){fullSurprise=i===4;temp=i;end=t+(fullSurprise?wideTime:0)+2*curiousCycle;return}base=i;if(i===3){base=0;anger=t+v('rage')}if(i===5&&on('autoSleep'))idle=t-v('idle')};$('moods').append(b)});
@@ -71,7 +206,7 @@ if(id==='idle'||id==='doze')activity();
 if(group==='blinks'){if(v('min')>=v('max')){if(id==='min')$('max').value=v('min')+.5;else $('min').value=v('max')-.5}schedule()}
 sync();status()};
 $('autoSleep').onchange=()=>{activity();sync()};$('showZ').onchange=sync;
-$('reset').onclick=()=>{sleeping=false;rot=null;angle=0;clear();for(let [,id,,,,,d] of params)$(id).value=d;document.querySelectorAll('input[type=checkbox]').forEach(e=>e.checked=true);period=4;if(gain)gain.gain.value=.3;color('#ff9500');sync();pause(false)};
+$('reset').onclick=()=>{sleeping=false;rot=null;angle=0;clear();applyConfig(configObject((id,initial)=>initial));pause(false)};
 function schedule(){next=t+v('min')+Math.random()*(v('max')-v('min'))}
 function doWink(){gaze=null;taps=0;activity();base=end=0;wink=t;blink=-10;schedule()}
 $('wink').onclick=()=>{pause(false);doWink()};

@@ -1,4 +1,26 @@
-# Buddy 1.10 behavior
+# Buddy behavior
+
+## Firmware 0.3.0
+
+At every boot, leave the 480 × 480 board still on a level surface with the screen facing up. Wait two seconds after the eyes appear. With Buddy upright relative to you, raise the far (top) edge to tilt the display toward you by at least 30°. Hold still for a second. This first tilt defines up until reset. If you raised the wrong edge, restart and repeat.
+
+1. Look for two orange eyes on black. They start centered, then glance around and blink. The first blink starts after three seconds. Later blinks start two to six seconds apart.
+2. Tap near each edge. Check that the gaze follows in the correct direction for 1.5 seconds.
+3. Drag more than six display pixels. Stop while keeping the finger down for a second. The eyes should continue looking at the finger until release.
+4. Tap twice within 350 ms between releases. Both eyes should turn into pulsing red hearts for 1.5 seconds and fade back to orange. Two taps more than 350 ms apart should move the gaze twice.
+5. Check that dragging cancels a pending double tap.
+6. Hold still for a second. Buddy closes its eyes, breathes on a four-second cycle and shows rising Zs. Releasing the original touch leaves it asleep. A new tap opens the eyes over 1.6 seconds, followed by two blinks. The wake sequence lasts 2.5 seconds.
+7. Leave Buddy untouched. Drowsiness starts at 30 seconds and sleep at 40 seconds. Dragging and holding after a drag prevent automatic sleep. A drag during sleep leaves Buddy asleep. Shaking and turning during sleep have no effect.
+8. Give the board one short shake, then hold still. Expect a tremor and orange spirals for about four seconds. A second shake within ten seconds starts five seconds of anger. Each further shake during anger adds five seconds. A tap immediately calms Buddy and resets the shake sequence. A drag does not.
+9. Starting with Buddy upright, turn the screen 90° clockwise in its own plane and pause. The eyes glance sideways for 250 ms, wait 400 ms, counter-rotate over 500 ms and center over 300 ms. Touch each edge to check gaze direction. Repeat counterclockwise.
+
+10. While tilted, hold the board near 45° between two positions. The eyes should keep their orientation. Continue toward the next side and hold still. Repeat through all four sides. A stable upside-down target should take two quarter turns.
+11. While asleep, turn the tilted board by 90°. The face stays still. Tap to wake, keep the board tilted and verify that orientation catches up after the wake animation.
+12. Return to the table. The last orientation should hold. Try the relative gyro turn from 0.2.0, then tilt again and check the absolute orientation.
+
+The board reacts after it detects a turn. The simulator also animates the device itself. Touch, waking and an active turn defer gravity corrections until the face is available and the board is still tilted. Relative motion events during those interactions are ignored. During dizziness and anger only shake events are accepted. Sleep is visual. The screen stays powered and this release has no audio.
+
+## Simulator 1.10
 
 Buddy has two eyes on a black background and no mouth. The default eye color is orange (`#FF9500`). Hearts always use `#FF3030`. Corner rounding ranges from 25% to 75% and defaults to 50%. The `params` array in `src/buddy.html` defines the initial settings.
 

@@ -4,6 +4,9 @@ import {strict as assert} from 'node:assert';
 import {Script} from 'node:vm';
 const path = name => fileURLToPath(new URL('../'+name,import.meta.url));
 let html=readFileSync(path('src/buddy.html'),'utf8');
+const settings=JSON.parse(readFileSync(path('tools/settings.json'),'utf8'));
+assert.equal(html.split('@@settings@@').length,2);
+html=html.replace('@@settings@@',JSON.stringify(settings));
 for(const [id,file] of Object.entries({soundData:'Buddy-russare-4s.wav',yawnData:'Buddy-sbadiglio-2.5s.wav'})){
   const wav=readFileSync(path('assets/audio/'+file));
   assert.equal(wav.toString('ascii',8,12),'WAVE',file);

@@ -4,3 +4,8 @@ Copyright 2026 Matteo Brunettini
 AMOLED Buddy includes two adapted sound effects from SoundDino
 (https://sounddino.com/). The snoring and yawning recordings are
 third-party assets. See THIRD_PARTY_NOTICES.md for details.
+
+Firmware 0.3.0 includes the display helper and build configuration material
+from Waveshare ESP32-C6-Touch-AMOLED-2.16, revision 955fffd.
+Copyright 2026 Waveshare Team. Licensed under Apache-2.0.
+See THIRD_PARTY_NOTICES.md for the component inventory.

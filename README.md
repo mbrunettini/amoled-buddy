@@ -2,7 +2,7 @@
 
 Buddy is a desktop companion with two expressive eyes on a black screen. It follows your finger, shows its excitement, gets annoyed when shaken, and falls asleep when left alone.
 
-**Project status** · The 1.10 web simulator runs offline. Development of the board firmware has yet to begin.
+**Firmware 0.3.0** calibrates the IMU at startup and aligns the eyes in 90° steps. Start face up on a level surface, wait two seconds after the eyes appear, then lift the top edge toward vertical and hold for one second. [Build and test Buddy](docs/HARDWARE.md#build-buddy-firmware) with ESP-IDF 6.1.1. The offline simulator remains at version 1.10 and includes additional behaviors.
 
 ## Try it in a minute
 
@@ -39,7 +39,9 @@ In VS Code, press **Ctrl+Shift+B** to build and use **Run Task** to run the chec
 
 ## Target hardware
 
-The [Waveshare ESP32-C6-Touch-AMOLED-2.16](https://www.waveshare.com/esp32-c6-touch-amoled-2.16.htm) features a 480 × 480 AMOLED touchscreen, an IMU, and audio hardware. The simulator uses Canvas and Web Audio. The planned C/C++ port will use ESP-IDF and LVGL and will require memory measurements and testing on the board.
+The [Waveshare ESP32-C6-Touch-AMOLED-2.16](https://www.waveshare.com/esp32-c6-touch-amoled-2.16.htm) features a 480 × 480 AMOLED touchscreen, an IMU, and audio hardware.
+
+Build [the firmware](firmware/) in Ubuntu on WSL2. After board configuration, the VS Code task **Buddy - Compila firmware ESP32-C6 e genera BIN** accepts the absolute path to the `firmware` directory. The output is `firmware/build/merged-binary.bin`. The [Waveshare example](docs/HARDWARE.md#4-prepare-the-waveshare-graphics-example) is a separate hardware check.
 
 ## GitHub repository
 

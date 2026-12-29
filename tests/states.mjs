@@ -50,3 +50,80 @@ function scenarios(){
 runInNewContext(js+';\n('+scenarios.toString()+')()',{
   document,assert,console,performance:{now:()=>0},requestAnimationFrame(){},Path2D:class{}
 },{timeout:5000,filename:'buddy-test.js'});
+
+async function settingsScenarios(){
+  const initial=currentConfig();
+  const clone=data=>JSON.parse(JSON.stringify(data));
+  assert.equal(Object.keys(settings).length,7);
+  assert.equal(Object.values(settings).flatMap(Object.keys).length,27);
+  const preset=clone(initial);
+  for(const [section,fields] of Object.entries(settings)){
+    for(const [key,[id,initial,min,max]] of Object.entries(fields)){
+      preset[section][key]=id==='pick'?'#14C0DE':typeof initial==='boolean'?!initial:
+        id==='min'?min:initial===max?min:max;
+    }
+  }
+  const read=async text=>{
+    const input=$('configFile');
+    input.files=[{name:'buddy.json',text:async()=>text}];
+    await input.onchange({target:input});
+    assert.equal(input.value,'');
+    assert.equal($('saveConfig').disabled,false);
+  };
+  await read(projectJSON);
+  assert.deepEqual(currentConfig(),JSON.parse(projectJSON));
+  applyConfig(initial);
+  $('sleep').onclick();
+  pause(true);
+  await read(JSON.stringify(preset));
+  assert.deepEqual(currentConfig(),preset);
+  assert(sleeping&&paused);
+  assert.equal($('pick').value,'#14c0de');
+  assert.equal($('idle').disabled,true);
+  assert.equal($('rise').disabled,true);
+  assert.equal(period,preset.sleep.breathSeconds);
+  assert.equal($('speedO').textContent,'180%');
+  const broken=clone(preset);
+  broken.blink.minBlinkSeconds=5;
+  broken.blink.maxBlinkSeconds=2;
+  for(const bad of ['{', 'null', JSON.stringify(broken),
+    JSON.stringify({...initial,formatVersion:2}),JSON.stringify({...initial,extra:1}),
+    JSON.stringify({...initial,appearance:{...initial.appearance,eyeColor:'red'}}),
+    JSON.stringify({...initial,touch:{...initial.touch,doubleTapMs:351}}),
+    JSON.stringify({...initial,sleep:{...initial.sleep,idleSeconds:301}}),
+    JSON.stringify({...initial,audio:{enabled:1,volumePercent:50}}),
+    JSON.stringify({...initial,audio:{enabled:true}})]){
+    await read(bad);
+    assert.deepEqual(currentConfig(),preset);
+    assert(sleeping&&paused);
+  }
+  let saved='',closed=false;
+  globalThis.showSaveFilePicker=async options=>{
+    assert.equal(options.suggestedName,'buddy.json');
+    return {name:'buddy.json',createWritable:async()=>({
+      write:async text=>{saved=text},close:async()=>{closed=true}
+    })};
+  };
+  await $('saveConfig').onclick();
+  assert(closed);
+  assert.deepEqual(JSON.parse(saved),preset);
+  $('reset').onclick();
+  assert.deepEqual(currentConfig(),initial);
+  await read(saved);
+  assert.deepEqual(currentConfig(),preset);
+  globalThis.showSaveFilePicker=async()=>{throw {name:'AbortError'}};
+  await $('saveConfig').onclick();
+  assert.equal(configMessage.textContent,'Salvataggio annullato.');
+  delete globalThis.showSaveFilePicker;
+  let downloaded=false,blob;
+  globalThis.URL={createObjectURL:b=>{blob=b;return 'blob:test'},revokeObjectURL(){}};
+  document.createElement=()=>({click(){downloaded=this.download==='buddy.json'}});
+  await $('saveConfig').onclick();
+  assert(downloaded);
+  assert.equal(await blob.text(),saved);
+  console.log('OK: 27 impostazioni, importazione atomica, pausa, salvataggio e download');
+}
+await runInNewContext(js+';\n('+settingsScenarios.toString()+')()',{
+  document,assert,console,performance:{now:()=>0},requestAnimationFrame(){},Path2D:class{},
+  Blob,setTimeout:fn=>fn(),projectJSON:readFileSync(new URL('../buddy.json',import.meta.url),'utf8')
+},{timeout:5000,filename:'buddy-config-test.js'});

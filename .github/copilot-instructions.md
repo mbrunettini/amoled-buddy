@@ -6,4 +6,4 @@ Follow the instructions in [AGENTS.md](../AGENTS.md). Read the [session guide](.
 
 Edit `src/buddy.html` and regenerate `simulator/index.html` with `node tools/build.mjs`. Verify with `node tools/build.mjs --check` and `node tests/states.mjs`. Keep the simulator free of external runtime dependencies.
 
-Work through firmware tasks one step at a time. Verify the backup before writing to the board. Check whether the toolchain is installed before relying on it.
+Follow [the hardware guide](../docs/HARDWARE.md) one step at a time. Check the existing toolchain first. Install only build and packaging dependencies. Keep uploads in the browser and verify the full backup before writing to the board.

@@ -3,6 +3,21 @@
   "tasks":[
     {"label":"Buddy - Genera simulatore","type":"process","command":"node","args":["tools/build.mjs"],"group":{"kind":"build","isDefault":true},"problemMatcher":[]},
     {"label":"Buddy - Verifica HTML e audio","type":"process","command":"node","args":["tools/build.mjs","--check"],"problemMatcher":[]},
-    {"label":"Buddy - Test stati","type":"process","command":"node","args":["tests/states.mjs"],"problemMatcher":[]}
+    {"label":"Buddy - Test stati","type":"process","command":"node","args":["tests/states.mjs"],"problemMatcher":[]},
+    {
+      "label":"Buddy - Compila firmware ESP32-C6 e genera BIN",
+      "type":"process",
+      "command":"idf.py",
+      "args":["-D","IDF_TARGET=esp32c6","build","merge-bin"],
+      "options":{"cwd":"${input:idfProject}"},
+      "problemMatcher":[]
+    }
+  ],
+  "inputs":[
+    {
+      "id":"idfProject",
+      "type":"promptString",
+      "description":"Percorso assoluto del progetto ESP-IDF con CMakeLists.txt"
+    }
   ]
 }
