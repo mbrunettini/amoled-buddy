@@ -1,0 +1,7 @@
+{
+  "version":"0.2.0",
+  "configurations":[
+    {"name":"Buddy - Edge","type":"msedge","request":"launch","file":"${workspaceFolder}/simulator/index.html"},
+    {"name":"Buddy - Chrome","type":"chrome","request":"launch","file":"${workspaceFolder}/simulator/index.html"}
+  ]
+}

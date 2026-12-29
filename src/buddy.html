@@ -1,0 +1,183 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Buddy · Simulatore</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1070px;padding:24px;background:#0d1219;color:#edf3f8;font:14px system-ui;color-scheme:dark;--a:#ff9500}header,.row,label,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}header{margin-bottom:20px}h1{font-size:24px;letter-spacing:-1px;margin:0}h1:before{content:"";display:inline-block;width:7px;height:20px;background:var(--a);border-radius:8px;box-shadow:13px 0 var(--a);margin:0 27px 0 4px}small,p{color:#a1afc0;font-size:12px;line-height:1.55}small{letter-spacing:1px}main{display:grid;grid-template-columns:1.32fr 1fr;gap:18px;align-items:start}article{position:sticky;top:12px}section,aside{background:#151c25;border:1px solid #2b3543;border-radius:20px;overflow:hidden}aside,.row{padding:18px}#stage{background:radial-gradient(#253744,#101720);display:grid;place-items:center;padding:11%}#device{position:relative;width:100%;aspect-ratio:1;border-radius:24%;background:linear-gradient(140deg,#646e77,#232b33 38%,#101419 70%,#505965);padding:10px;box-shadow:0 14px 35px #0009,0 0 0 2px #070d11}#device:before{content:"";position:absolute;top:3px;left:46%;width:8%;height:3px;background:#ddd;border-radius:4px}canvas{display:block;width:100%;border-radius:23%;background:black;touch-action:none;cursor:pointer;user-select:none;box-shadow:0 0 0 3px #050608}nav{padding:15px}button{flex:1;background:#1c2632;border:1px solid #344250;border-radius:11px;padding:11px 6px;font:12px system-ui;color:#e3edf8;cursor:pointer}button:hover{background:#293847}button:disabled{opacity:.45;cursor:default}button.on{border-color:var(--a);color:var(--a)}button b{display:block;font-size:24px;color:var(--a);margin-bottom:5px}#moods{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}#moods button:nth-child(2) b{color:#ff4848}.box{padding:15px;background:#101923;border-radius:14px;border:1px solid #293847;margin:15px 0}.sleep{background:#151c30;border-color:#374567;--a:#b4baff}h2,summary{font-size:14px;margin:0 0 12px;font-weight:600}summary{cursor:pointer;margin:0}label{font-size:12px;margin:12px 0 6px}input{accent-color:var(--a);cursor:pointer}input[type=range]{width:100%;height:5px}input[type=checkbox]{width:17px;height:17px}output,#status{color:var(--a);font:12px monospace}#sound{margin:0 0 16px;background:#20212a;border-color:#474046;--a:#ffc071}#sound p{margin-bottom:0}#colors{display:flex;gap:10px;flex-wrap:wrap}#colors button{flex:none;padding:0;width:24px;height:24px;border-radius:50%}#colors input{width:32px;height:25px;border:0}#live{color:#90dfb1;font-size:12px}.sleep button{width:100%;background:#293557}footer{margin-top:20px;color:#8596aa;font-size:12px}@media(max-width:740px){body{padding:12px}main{grid-template-columns:1fr}article{position:static}#stage{padding:9%}nav{gap:6px;padding:10px}}
+</style>
+<header><div><h1>Buddy</h1><span style="color:#9baabc">Simulatore delle espressioni</span></div><small>PROTOTIPO 1.10</small></header>
+<main><article><section><div class="row"><strong>AMOLED · 480 × 480</strong><span id="live">● In esecuzione</span></div>
+<div id="stage"><div id="device"><canvas width="480" height="480" id="face" aria-label="Display touch di Buddy"></canvas></div></div>
+<nav><button id="left"><b>↶</b>Rotazione a sinistra</button><button id="shake"><b>↭</b>Scuotimento</button><button id="right"><b>↷</b>Rotazione a destra</button></nav></section>
+<nav><button id="reset">Ripristina</button><button id="wink">Fai l’occhiolino</button><button id="pause">Ⅱ Pausa</button></nav>
+<p>Un tocco dirige lo sguardo verso il punto toccato. Due tocchi rapidi fanno comparire i cuori rossi. Trascina il dito o tieni premuto il tasto sinistro del mouse mentre lo muovi per guidare lo sguardo. Per farlo dormire, tieni premuto senza muoverti per un secondo. Un tocco lo sveglia o lo calma se è arrabbiato.</p></article>
+<aside>
+<div class="box" id="sound"><h2>♫　Sonno e risveglio</h2><label>Russare e sbadiglio<input type="checkbox" id="audio" checked></label><div id="vol"></div><p id="info" role="status"></p></div>
+<div class="box sleep"><div style="display:flex;justify-content:space-between"><h2>☾　Ciclo del sonno</h2><span id="status">SVEGLIO</span></div><label>Sonno automatico<input type="checkbox" id="autoSleep" checked></label><div id="sleepParams"></div><label>Z animate<input type="checkbox" id="showZ" checked></label><div id="zs"></div><p id="times"></p><button id="sleep">☾　Addormenta Buddy</button></div>
+<h2>Espressioni</h2><div id="moods"></div>
+<details class="box" open><summary>Aspetto</summary><p id="hex"></p><div id="colors"></div><div id="styleParams"></div></details>
+<details class="box"><summary>Riconoscimento dei gesti</summary><div id="touch"></div></details>
+<details class="box"><summary>Movimento</summary><div id="motion"></div></details>
+<details class="box"><summary>Rabbia</summary><div id="anger"></div><p>Il secondo scuotimento ravvicinato lo fa arrabbiare. Ogni altro scuotimento prolunga la rabbia.</p></details>
+<details class="box"><summary>Comportamento e palpebre</summary>
+<label>Movimenti spontanei<input type="checkbox" id="auto" checked></label><label>Battito casuale<input type="checkbox" id="blink" checked></label><div id="blinks"></div></details>
+</aside></main><footer>Waveshare ESP32-C6-Touch-AMOLED-2.16 · Simulazione locale</footer>
+<script>
+const $=id=>document.getElementById(id),v=id=>+$(id).value,on=id=>$(id).checked,C=$('face'),c=C.getContext('2d'),pi=Math.PI,cl=x=>Math.min(1,Math.max(0,x)),ease=x=>cl(x)**2*(3-2*cl(x));
+const params=[
+['vol','volume','Volume',0,100,1,30,'%'],['sleepParams','idle','Inattività prima della sonnolenza',5,300,5,30],['sleepParams','doze','Durata sonnolenza',3,60,1,10],['sleepParams','cycle','Ciclo respiratorio',2,8,.5,4],['zs','rise','Durata salita delle Z',1.5,6,.5,3.5],['zs','interval','Intervallo tra le Z',.5,2.5,.1,1.1],
+['styleParams','size','Dimensione occhi',65,125,1,100,'%'],['styleParams','gap','Distanza tra i centri',135,235,1,184,' px'],['styleParams','radius','Arrotondamento',25,75,1,50,'%'],['styleParams','speed','Velocità movimenti',35,180,1,100,'%'],
+['touch','focus','Durata dello sguardo',.5,5,.5,1.5],['touch','tap','Intervallo massimo tra tap',150,600,25,350,' ms'],['motion','diz','Durata stordimento',1,10,.5,4],['motion','turn','Durata rotazione dispositivo',.3,2,.1,.7],['motion','delay','Ritardo di riorientamento',0,1500,50,400,' ms'],['motion','recover','Durata rotazione occhi',.2,1.5,.1,.5],['anger','windowTime','Intervallo tra scuotimenti',2,20,1,10],['anger','rage','Durata rabbia',1,15,1,5],['anger','tremor','Intensità tremolio',0,100,5,45,'%'],['blinks','min','Intervallo minimo',.5,10,.5,2],['blinks','max','Intervallo massimo',1,15,.5,6]];
+for(let [group,id,label,min,max,step,value] of params)$(group).insertAdjacentHTML('beforeend','<label for="'+id+'">'+label+'<output id="'+id+'O"></output></label><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" step="'+step+'" value="'+value+'">');
+function sync(){for(let [,id,,,,,d,u=' s'] of params)$(id+'O').textContent=String(v(id)).replace('.',',')+u;
+$('times').textContent=on('autoSleep')?'Si addormenta dopo '+(v('idle')+v('doze'))+' secondi di inattività.':'Sonno automatico disattivato.';
+$('idle').disabled=$('doze').disabled=!on('autoSleep');$('rise').disabled=$('interval').disabled=!on('showZ')}
+sync();
+let waking=null,yawn;
+const yawnData='@@yawnData@@';
+let ac,buf,src,gain,failed=false,phase=0,clock=0,period=4,paused=false,sleeping=false;
+const soundData='@@soundData@@';
+function time(){return ac&&ac.state==='running'?ac.currentTime:performance.now()/1000}
+function advance(){let now=time();if(sleeping&&!paused)phase=(phase+Math.max(0,now-clock)/period)%1;clock=now}
+function stop(){if(src){src.stop();src.disconnect();src=null}}
+function status(){let s=!on('audio')?'Audio disattivato':failed?'Il browser non ha potuto avviare il suono.':!v('volume')?'Volume a zero':!buf||ac.state!=='running'?'Premi “Addormenta Buddy” per provare il suono.':paused?'Audio in pausa':sleeping?'Un respiro ogni '+String(period).replace('.',',')+' secondi.':'Buddy russa nel sonno e sbadiglia al risveglio.';if($('info').textContent!==s)$('info').textContent=s}
+function play(){stop();advance();if(ac&&ac.state==='running'&&buf&&sleeping&&!paused&&on('audio')){
+src=ac.createBufferSource();src.buffer=buf;src.loop=true;src.playbackRate.value=buf.duration/period;src.connect(gain);src.start(0,phase*buf.duration)}else if(ac&&ac.state==='running'&&yawn&&waking!==null&&t-waking<yawn.duration&&!paused&&on('audio')){
+src=ac.createBufferSource();src.buffer=yawn;src.loop=false;src.connect(gain);src.start(0,t-waking)
+}status()}
+function unlock(){if(!on('audio'))return;try{
+if(!ac){advance();ac=new AudioContext();clock=time();gain=ac.createGain();gain.gain.value=v('volume')/100;gain.connect(ac.destination);
+ac.onstatechange=()=>{clock=time();play()};
+Promise.all([soundData,yawnData].map(data=>ac.decodeAudioData(Uint8Array.from(atob(data),s=>s.charCodeAt(0)).buffer))).then(b=>{[buf,yawn]=b;play()}).catch(()=>{failed=true;status()})}
+if(ac.state==='suspended')ac.resume().catch(()=>{failed=true;status()})
+}catch{failed=true;status()}}
+document.addEventListener('pointerdown',unlock,true);document.addEventListener('keydown',unlock,true);status();
+let fullSurprise=false,t=0,last=performance.now(),idle=0,base=0,temp=0,end=0,anger=0,shake=-100,dizzy=0,rot=null,angle=0,down=null,taps=0,tapAt=-10,wink=-10,blink=-10,bd=.245,next=3,look=1,gx=0,gy=0,x=0,y=0,gaze=null,start=0,col,shape=[1,1,0,0,0,0],m=0;
+function color(s){col=s;document.body.style.setProperty('--a',s);$('hex').textContent=s.toUpperCase();$('pick').value=s}
+for(let s of ['#ff9500','#40e8ff','#4d91ff','#a88aff','#ff87bd','#ffcd48','#73f5ab','#ffffff']){let b=document.createElement('button');b.style.background=s;b.title=s;b.onclick=()=>color(s);$('colors').append(b)}
+$('colors').insertAdjacentHTML('beforeend','<input type=color id=pick aria-label="Colore personalizzato">');$('pick').oninput=e=>color(e.target.value);color('#ff9500');
+const wideTime=1,curiousCycle=1;
+const moods=['Neutro','Felice','Curioso','Arrabbiato','Sorpreso','Assonnato'];
+moods.forEach((s,i)=>{let b=document.createElement('button');b.innerHTML='<b>'+['▮ ▮','♥ ♥','▪ ▮','◣ ◢','● ●','⌣ ⌣'][i]+'</b>'+s;b.onclick=()=>{clear();if(i===2||i===4){fullSurprise=i===4;temp=i;end=t+(fullSurprise?wideTime:0)+2*curiousCycle;return}base=i;if(i===3){base=0;anger=t+v('rage')}if(i===5&&on('autoSleep'))idle=t-v('idle')};$('moods').append(b)});
+
+function clear(){if(waking!==null)stop();waking=null;fullSurprise=false;idle=t;end=anger=dizzy=taps=base=0;shake=wink=blink=-100;gaze=null;x=y=0;look=t+1;next=t+2}
+function activity(){if(waking!==null){stop();waking=null;schedule()}idle=t;if(base===5)base=0}
+function pause(p){advance();paused=p;$('pause').textContent=p?'▶ Riprendi':'Ⅱ Pausa';$('live').textContent=p?'● In pausa':'● In esecuzione';play()}
+function sleep(){if(rot)return;clear();sleeping=true;start=t;phase=0;clock=time();pause(false)}
+function wake(){sleeping=false;stop();clear();waking=t;gx=gy=0;look=t+2.9;play()}
+$('pause').onclick=()=>pause(!paused);$('sleep').onclick=sleep;
+$('audio').onchange=()=>{unlock();play()};
+for(let [group,id] of params)$(id).oninput=()=>{
+if(id==='volume'&&gain)gain.gain.setTargetAtTime(v(id)/100,ac.currentTime,.01);
+if(id==='cycle'){advance();period=v(id);play()}
+if(id==='idle'||id==='doze')activity();
+if(group==='blinks'){if(v('min')>=v('max')){if(id==='min')$('max').value=v('min')+.5;else $('min').value=v('max')-.5}schedule()}
+sync();status()};
+$('autoSleep').onchange=()=>{activity();sync()};$('showZ').onchange=sync;
+$('reset').onclick=()=>{sleeping=false;rot=null;angle=0;clear();for(let [,id,,,,,d] of params)$(id).value=d;document.querySelectorAll('input[type=checkbox]').forEach(e=>e.checked=true);period=4;if(gain)gain.gain.value=.3;color('#ff9500');sync();pause(false)};
+function schedule(){next=t+v('min')+Math.random()*(v('max')-v('min'))}
+function doWink(){gaze=null;taps=0;activity();base=end=0;wink=t;blink=-10;schedule()}
+$('wink').onclick=()=>{pause(false);doWink()};
+for(let dir of [-1,1])$(dir<0?'left':'right').onclick=()=>{activity();pause(false);gaze=null;taps=0;rot={dir,t,a:angle,x,y,d:v('turn'),l:v('delay')/1000,r:v('recover')}};
+$('shake').onclick=()=>{activity();pause(false);gaze=null;end=base=taps=0;if(anger>t)anger+=v('rage');else if(t-shake<=v('windowTime')){anger=t+v('rage');dizzy=0}else dizzy=t+v('diz')+.48;shake=t};
+C.oncontextmenu=C.ondblclick=e=>e.preventDefault();
+C.onpointerdown=e=>{if(down||e.button||dizzy>t||rot)return;e.preventDefault();C.setPointerCapture(e.pointerId);if(paused)pause(false);down={id:e.pointerId,x:e.clientX,y:e.clientY,t};if(!sleeping)activity()};
+function pointAt(X,Y){
+ const r=C.getBoundingClientRect();
+ return [(cl((X-r.left)/r.width)-.5)*136,(cl((Y-r.top)/r.height)-.5)*142];
+}
+const tolerance=6;
+C.onpointermove=e=>{
+ if(!down||down.id!==e.pointerId||down.held)return;
+ if(!down.drag&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<=tolerance)return;
+ down.drag=true;taps=0;
+ if(sleeping||anger>t||rot||dizzy>t)return;
+ activity();base=end=0;gaze=null;wink=-10;
+ down.point=pointAt(e.clientX,e.clientY);
+};
+C.onpointercancel=C.onlostpointercapture=e=>{
+ if(down&&down.id===e.pointerId){if(down.point)activity();down=null;taps=0}
+};
+C.onpointerup=e=>{
+ if(!down||down.id!==e.pointerId)return;
+ const d=down;down=null;
+ if(d.drag||d.held||t-d.t>=1||Math.hypot(e.clientX-d.x,e.clientY-d.y)>tolerance){
+   if(d.point)activity();
+   taps=0;return;
+ }
+ if(sleeping)return wake();
+ if(anger>t)return clear();
+ activity();base=0;wink=-10;
+ if(taps===1&&t-tapAt<=v('tap')/1000){
+   taps=0;gaze=null;temp=1;end=t+1.5;blink=-10;return
+ }
+ taps=1;tapAt=t;end=0;
+ gaze={point:pointAt(d.x,d.y),until:t+v('focus')};
+};
+function zzz(X,Y){let elapsed=t-start-.35,D=v('rise'),I=v('interval');for(let i=Math.max(0,Math.ceil((elapsed-D)/I));i<=Math.floor(elapsed/I);i++){let p=(elapsed-i*I)/D,s=10+32*p; c.save();c.translate(X+12+34*p+13*Math.sin(p*5.6+i*.8)*p,Y-30-175*p);c.rotate(-.16+.23*Math.sin(p*4.8+i));c.scale(s,s);c.globalAlpha=ease(p/.1)*(1-p);c.strokeStyle=col;c.lineWidth=.16;c.lineJoin=c.lineCap='round';c.stroke(new Path2D('M-.37 -.44H.37L-.37 .44H.37'));c.restore()}}
+function draw(side,X,Y,w,h,close,tilt,curve,heart,spin){
+c.save();c.translate(X,Y);c.fillStyle=c.strokeStyle=col;c.lineCap=c.lineJoin='round';
+if(spin){c.save();c.globalAlpha=spin;c.rotate(side*(t-shake)*5.2);c.beginPath();let R=Math.min(62*v('size')/100,v('gap')*.41);for(let i=0;i<=150;i++){let p=i/150,a=p*15.4*side,r=R*(.04+.96*p);c.lineTo(r*Math.cos(a),r*Math.sin(a))}c.lineWidth=.17*R;c.stroke();c.restore()}
+if(heart){c.save();c.globalAlpha=heart*(1-spin);let s=1.26*v('size')/100*(1+.08*Math.sin(7.5*t));c.scale(s,s*Math.max(.04,1-close));c.fillStyle='#ff3030';c.fill(new Path2D('M0 47C-7 42 -50 12 -50 -15C-50 -45 -16 -55 0 -29C16 -55 50 -45 50 -15C50 12 7 42 0 47Z'));c.restore()}
+c.globalAlpha=(1-heart)*(1-spin);h=Math.max(5,h*(1-close));c.beginPath();
+if(curve>.01){let l=Math.max(5,w-h)/2;c.lineWidth=h;c.moveTo(-l,-10*curve);c.quadraticCurveTo(0,32*curve,l,-10*curve);c.stroke()}
+else{let r=Math.min(w,h)*v('radius')/200;c.roundRect(-w/2,-h/2,w,h,r);c.clip();c.beginPath();let k=side*tilt*w*.4*(1-close);c.moveTo(-w/2,-h/2+Math.max(0,k));c.lineTo(w/2,-h/2+Math.max(0,-k));c.lineTo(w/2,h/2);c.lineTo(-w/2,h/2);c.fill()}
+c.restore()}
+function frame(now){
+let dt=paused?0:Math.min(.06,(now-last)/1000);last=now;t+=dt;advance();
+if(down&&!down.drag&&!down.held&&!sleeping&&anger<=t&&t-down.t>=1){down.held=true;sleep()}
+if(anger&&t>=anger)clear();if(dizzy&&t>=dizzy){dizzy=0;activity();schedule()}
+const wakeAge=t-waking;
+if(waking!==null&&wakeAge>=2.5){stop();waking=null;schedule()}
+let tired=!sleeping&&on('autoSleep')&&!rot&&!down&&!anger&&!dizzy&&t>=end&&t-idle>=v('idle');
+if(tired&&t-idle>=v('idle')+v('doze'))sleep();
+m=sleeping||tired?5:anger>t?3:t<end?temp:base;
+$('status').textContent=sleeping?'DORME':waking!==null?'RISVEGLIO':m===5?'ASSONNATO':'SVEGLIO';
+[...$('moods').children].forEach((b,i)=>{b.disabled=sleeping;b.classList.toggle('on',i===m&&!dizzy)});
+$('left').disabled=$('right').disabled=!!rot||!!dizzy||sleeping;$('shake').disabled=$('sleep').disabled=!!rot||sleeping;$('wink').disabled=sleeping;
+$('sleep').textContent=sleeping?'Tocca il display per svegliarlo':'☾　Addormenta Buddy';
+// Il risveglio mantiene la breve apertura degli occhi.
+const elapsed=t-(end-2*curiousCycle);
+const sequence=(m===2||(m===4&&fullSurprise))&&elapsed>=0;
+const mirrored=elapsed>=curiousCycle;
+const expressions=[[1,1,0,0,0,0],[1,.85,0,0,0,1],[.97,.95,0,.32,0,0],[1.07,.73,1,0,0,0],[1.12,1.28,0,0,0,0],[1.03,tired?.7-.55*ease((t-idle-v('idle'))/v('doze')):.39,0,0,0,0]];
+let target=expressions[m];
+if(sequence){
+ target=expressions[2].slice();
+ const blend=ease((elapsed-curiousCycle)/.24);
+ target[3]*=1-2*blend;
+}
+if(sleeping)target=[1.06,.075,0,0,1,0];
+let speed=v('speed')/100;shape=shape.map((s,i)=>s+(target[i]-s)*(1-Math.exp(-dt*(m===5?5:16)*speed)));
+if(t>look&&!paused){gx=(Math.random()-.5)*95;gy=(Math.random()-.5)*55;look=t+(.7+Math.random()*2.5)/speed}
+if(gaze&&t>=gaze.until)gaze=null;
+let [a,b]=down?.point??gaze?.point??(on('auto')?[gx,gy]:[0,0]);
+if(m===5||anger||dizzy||m===4){a=0;b=m===5?13:m===4?-9:0}
+if(sequence){
+ const u=elapsed%curiousCycle/curiousCycle;
+ const sweep=Math.sin(pi*u)**2;
+ a=(mirrored?-1:1)*19*sweep;
+ b=-9+6*sweep;
+}
+
+let physical=angle,comp=angle,scale=1;
+if(rot){let r=rot,q=t-r.t,u=ease((q-.25)/r.d),z=q-.25-r.d-r.l,f=ease(q/.25);physical=r.a+r.dir*90*u;comp=r.a+r.dir*90*ease(z/r.r);scale-=.12*Math.sin(pi*u);x=(r.x*(1-f)+r.dir*65*f)*(1-ease((z-r.r)/.3));y=r.y*(1-f);if(z>=r.r+.3){angle=r.a+r.dir*90;rot=null;activity();gx=gy=0;look=t+1}}
+else{let f=1-Math.exp(-dt*(tired?3:12)*speed);x+=(a-x)*f;y+=(b-y)*f}
+let q=t-shake,j=1-ease(q/.48),spin=dizzy?ease((q-.1)/.25)*ease((dizzy-t)/.38):0;
+$('device').style.transform='translate('+11*Math.sin(q*82)*j+'px,'+4*Math.sin(q*61)*j+'px) rotate('+(physical+5*Math.sin(q*68)*j)+'deg) scale('+scale+')';
+if(waking!==null){
+ const open=ease(wakeAge/1.6);
+ shape=[1.06-.06*open,.075+.925*open,0,0,1-ease(wakeAge/.35),0];
+ y=13*(1-open);
+}
+if(waking===null&&t>=next&&!paused&&!sleeping&&!rot&&!dizzy&&!anger&&m!==1&&!sequence&&!(m===4&&fullSurprise)&&on('blink')){blink=t;bd=tired?.95:.245;schedule()}
+c.setTransform(1,0,0,1,0,0);c.fillStyle='black';c.fillRect(0,0,480,480);c.translate(240,240);c.rotate(-comp*pi/180);c.translate(-240,-240);
+let [sw,sh,tilt,asym,curve,heart]=shape,w=104*sw*v('size')/100,gap=Math.max(v('gap'),w+14,heart*1.39*v('size')+14),limit=Math.max(0,230-gap/2-w/2),breath=sleeping?7*Math.cos(phase*2*pi):tired?4*Math.sin(t*1.7):on('auto')?2.4*Math.sin(t*2.3):0;
+for(let side of [-1,1]){
+const blinkStart=waking===null?blink:waking+(wakeAge<2.18?1.75:2.18);
+let p=(t-blinkStart-(side===1?.018:0))/(waking===null?bd:.25),close=p<0||p>1?0:p<.35?ease(p/.35):1-ease((p-.47)/.53);
+if(side===-1&&t-wink<.52)close=Math.max(close,cl(1.5*Math.sin(pi*(t-wink)/.52)));
+let jitter=tilt*v('tremor')*.05,X=240+side*gap/2+Math.max(-limit,Math.min(limit,x))+jitter*Math.sin(t*72+side*.4)+spin*8*Math.sin(t*5),Y=240+y+breath-side*asym*25+jitter*Math.cos(t*83+side)+spin*11*Math.cos(t*5+side);
+draw(side,X,Y,w,1.52*v('size')*sh*(1+side*asym),close,tilt,curve,heart,spin);
+if(side===1&&sleeping&&on('showZ'))zzz(X,Y)
+}
+requestAnimationFrame(frame)}
+schedule();requestAnimationFrame(frame)
+</script></body></html>

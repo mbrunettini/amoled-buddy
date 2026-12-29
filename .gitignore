@@ -1,0 +1,16 @@
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+*.pem
+*.key
+*.bin
+*.elf
+*.map
+backups/
+build/
+managed_components/
+sdkconfig.old
+node_modules/
+.vscode/*.local.json

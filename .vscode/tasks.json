@@ -1,0 +1,8 @@
+{
+  "version":"2.0.0",
+  "tasks":[
+    {"label":"Buddy - Genera simulatore","type":"process","command":"node","args":["tools/build.mjs"],"group":{"kind":"build","isDefault":true},"problemMatcher":[]},
+    {"label":"Buddy - Verifica HTML e audio","type":"process","command":"node","args":["tools/build.mjs","--check"],"problemMatcher":[]},
+    {"label":"Buddy - Test stati","type":"process","command":"node","args":["tests/states.mjs"],"problemMatcher":[]}
+  ]
+}
